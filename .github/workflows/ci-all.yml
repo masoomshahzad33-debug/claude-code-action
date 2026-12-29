@@ -19,17 +19,25 @@ jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
+  # Claude-backed integration suites require repository-configured workload
+  # identity federation. Skip them when the fork has no federation config;
+  # the deterministic test, formatting, and typecheck jobs above still run.
   test-base-action:
+    if: vars.ANTHROPIC_FEDERATION_RULE_ID != '' && vars.ANTHROPIC_ORGANIZATION_ID != ''
     uses: ./.github/workflows/test-base-action.yml
 
   test-custom-executables:
+    if: vars.ANTHROPIC_FEDERATION_RULE_ID != '' && vars.ANTHROPIC_ORGANIZATION_ID != ''
     uses: ./.github/workflows/test-custom-executables.yml
 
   test-mcp-servers:
+    if: vars.ANTHROPIC_FEDERATION_RULE_ID != '' && vars.ANTHROPIC_ORGANIZATION_ID != ''
     uses: ./.github/workflows/test-mcp-servers.yml
 
   test-settings:
+    if: vars.ANTHROPIC_FEDERATION_RULE_ID != '' && vars.ANTHROPIC_ORGANIZATION_ID != ''
     uses: ./.github/workflows/test-settings.yml
 
   test-structured-output:
+    if: vars.ANTHROPIC_FEDERATION_RULE_ID != '' && vars.ANTHROPIC_ORGANIZATION_ID != ''
     uses: ./.github/workflows/test-structured-output.yml
