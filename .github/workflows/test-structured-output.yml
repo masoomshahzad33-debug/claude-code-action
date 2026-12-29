@@ -293,7 +293,7 @@ jobs:
 
   test-summary:
     name: Summary
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-firewall
     needs:
       - test-basic-types
       - test-complex-types
