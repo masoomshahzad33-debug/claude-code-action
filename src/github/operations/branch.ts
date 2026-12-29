@@ -173,6 +173,14 @@ export function execGit(
   }
 }
 
+/**
+ * GitHub repositories may use either SHA-1 (40 hex characters) or
+ * SHA-256 (64 hex characters) Git object IDs.
+ */
+export function isValidGitObjectId(sha: string): boolean {
+  return /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha);
+}
+
 export type BranchInfo = {
   baseBranch: string;
   claudeBranch?: string;
@@ -232,7 +240,7 @@ export async function setupBranch(
 
       // Validate branch names before use to prevent command injection
       validateBranchName(branchName);
-      if (!/^[0-9a-f]{40}$/.test(headSha)) {
+      if (!isValidGitObjectId(headSha)) {
         throw new Error(
           `Unexpected head SHA for PR #${entityNumber}: ${headSha}`,
         );
