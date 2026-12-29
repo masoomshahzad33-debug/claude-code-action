@@ -22,4 +22,10 @@ describe("isValidGitObjectId", () => {
     expect(isValidGitObjectId("g".repeat(40))).toBe(false);
     expect(isValidGitObjectId("z".repeat(64))).toBe(false);
   });
+
+  test("rejects empty, whitespace-padded, and newline-terminated values", () => {
+    expect(isValidGitObjectId("")).toBe(false);
+    expect(isValidGitObjectId(" " + "a".repeat(40))).toBe(false);
+    expect(isValidGitObjectId("a".repeat(40) + "\n")).toBe(false);
+  });
 });
